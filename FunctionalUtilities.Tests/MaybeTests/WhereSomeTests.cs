@@ -69,8 +69,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             Maybe<string>[] maybeStrings = null;
 
-            Assert.Throws<ArgumentNullException>(
-                () => maybeStrings.WhereSome());
+            Assert.Throws<ArgumentNullException>(maybeStrings.WhereSome);
         }
 
         [Fact]

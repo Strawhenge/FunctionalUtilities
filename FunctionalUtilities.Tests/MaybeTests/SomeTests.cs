@@ -8,7 +8,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         [Fact]
         public void Reduce_should_return_value()
         {
-            var expected = "This is the string.";
+            const string expected = "This is the string.";
 
             var subject = Maybe.Some(expected);
 
@@ -97,7 +97,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         [Fact]
         public void HasSome_should_return_true_and_value()
         {
-            var expected = "This is a string.";
+            const string expected = "This is a string.";
 
             var subject = Maybe.Some(expected);
 

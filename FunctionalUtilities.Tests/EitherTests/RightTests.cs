@@ -73,7 +73,7 @@ namespace FunctionalUtilities.Tests.EitherTests
         [Fact]
         public void MapLeft_should_not_invoke_mapping()
         {
-            var expected = "This is the string.";
+            const string expected = "This is the string.";
 
             var subject = Either.Right<object, string>(expected);
 
