@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace FunctionalUtilities
 {
-    public static class ValueMaybeExtensions
+    public static partial class ValueMaybeExtensions
     {
         public static T? ToNullable<T>(this ValueMaybe<T> maybe) where T : struct =>
             maybe.HasSome(out var value)
@@ -34,6 +34,22 @@ namespace FunctionalUtilities
             maybe.HasSome(out var value)
                 ? Maybe.Some(value)
                 : Maybe.None<T>();
+
+        public static ValueMaybe<TValue> ValueMaybeGetValue<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, TKey key)
+        {
+            if (dictionary == null)
+                throw new ArgumentNullException(nameof(dictionary));
+
+            if (!dictionary.TryGetValue(key, out var value))
+                return ValueMaybe.None<TValue>();
+
+            if (value == null)
+                throw new ArgumentNullException(
+                    nameof(dictionary),
+                    "The dictionary holds a null value for the key. A ValueMaybe cannot hold null.");
+
+            return ValueMaybe.Some(value);
+        }
 
         public static IEnumerable<T> WhereSome<T>(this IEnumerable<ValueMaybe<T>> enumerable)
         {
