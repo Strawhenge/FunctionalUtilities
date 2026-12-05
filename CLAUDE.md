@@ -42,5 +42,5 @@ A small C# library providing `Maybe<T>`, its struct version `ValueMaybe<T>`, and
 
 ## Releases
 
-- The `Release` workflow is started manually. It publishes NuGet package version `1.2.x` and rebuilds the `release` branch that Unity projects pull from.
+- The `Release` workflow is started manually. It publishes NuGet package version `1.3.x` and rebuilds the `release` branch that Unity projects pull from.
 - Never start a release or push to `release` unless asked.
