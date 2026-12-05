@@ -6,11 +6,13 @@ namespace FunctionalUtilities.Tests.MaybeTests
     public class OperatorTests
     {
         [Fact]
-        public void Implicit_conversion_should_return_some()
+        public void Implicit_conversion_should_return_some_with_value()
         {
-            Maybe<Exception> maybe = new Exception();
+            var exception = new Exception();
 
-            AssertMaybe.IsSome(maybe);
+            Maybe<Exception> maybe = exception;
+
+            AssertMaybe.IsSome(maybe, exception);
         }
 
         [Fact]
@@ -31,6 +33,17 @@ namespace FunctionalUtilities.Tests.MaybeTests
             var maybe = Maybe.None<string>();
 
             Assert.Throws<InvalidCastException>(() =>
+            {
+                _ = (string)maybe;
+            });
+        }
+
+        [Fact]
+        public void Explicit_conversion_should_throw_when_maybe_is_null()
+        {
+            Maybe<string> maybe = null;
+
+            Assert.Throws<ArgumentNullException>(() =>
             {
                 _ = (string)maybe;
             });

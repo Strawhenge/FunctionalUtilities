@@ -30,5 +30,21 @@ namespace FunctionalUtilities.Tests.MaybeTests
             Assert.True(
                 maybe.WhereHas(s => s.Contains("abc")));
         }
+
+        [Fact]
+        public void None_should_not_invoke_predicate()
+        {
+            var hasInvoked = false;
+
+            var maybe = Maybe.None<string>();
+
+            maybe.WhereHas(_ =>
+            {
+                hasInvoked = true;
+                return true;
+            });
+
+            Assert.False(hasInvoked);
+        }
     }
 }

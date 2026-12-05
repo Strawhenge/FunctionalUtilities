@@ -116,6 +116,28 @@ namespace FunctionalUtilities.Tests.MaybeTests
             AssertMaybe.IsNone(result);
         }
 
+        [Fact]
+        public void ElementAtOrNone_should_throw_when_element_at_index_of_lazy_sequence_is_null()
+        {
+            IEnumerable<string> Sequence()
+            {
+                yield return "first";
+                yield return null;
+            }
+
+            Assert.Throws<ArgumentNullException>(
+                () => Sequence().ElementAtOrNone(1));
+        }
+
+        [Fact]
+        public void ElementAtOrNone_should_throw_when_element_at_index_of_read_only_list_is_null()
+        {
+            var subject = new ReadOnlyListOnly<string>("first", null);
+
+            Assert.Throws<ArgumentNullException>(
+                () => subject.ElementAtOrNone(1));
+        }
+
         // Implements IReadOnlyList<T> but not IList<T>, and refuses to be enumerated.
         class ReadOnlyListOnly<T> : IReadOnlyList<T>
         {

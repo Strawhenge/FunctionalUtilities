@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Xunit;
 
@@ -83,6 +84,26 @@ namespace FunctionalUtilities.Tests.MaybeTests
 
             Assert.Throws<ArgumentNullException>(
                 () => maybeStrings.WhereSome().ToArray());
+        }
+
+        [Fact]
+        public void WhereSome_should_not_enumerate_sequence_until_iterated()
+        {
+            var hasEnumerated = false;
+
+            IEnumerable<Maybe<string>> Sequence()
+            {
+                hasEnumerated = true;
+                yield return Maybe.Some("hammer");
+            }
+
+            var result = Sequence().WhereSome();
+
+            Assert.False(hasEnumerated);
+
+            result.ToArray();
+
+            Assert.True(hasEnumerated);
         }
     }
 }

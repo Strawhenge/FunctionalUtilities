@@ -94,5 +94,28 @@ namespace FunctionalUtilities.Tests.MaybeTests
             Assert.True(subject.HasSome(out var actual));
             Assert.Equal(expected, actual);
         }
+
+        [Fact]
+        public void Do_should_pass_value_to_action()
+        {
+            var expected = new object();
+            object actual = null;
+
+            var subject = Maybe.Some(expected);
+
+            subject.Do(x => actual = x);
+
+            Assert.Same(expected, actual);
+        }
+
+        [Fact]
+        public void Map_should_pass_value_to_mapping()
+        {
+            var subject = Maybe.Some("This is a string.");
+
+            var result = subject.Map(x => x.Length);
+
+            AssertMaybe.IsSome(result, 17);
+        }
     }
 }
