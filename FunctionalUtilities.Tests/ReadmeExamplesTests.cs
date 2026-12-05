@@ -133,6 +133,16 @@ namespace FunctionalUtilities.Tests
         }
 
         [Fact]
+        public void Comparing_maybes()
+        {
+            bool equal = Maybe.Some(5) == Maybe.Some(5);
+            bool different = Maybe.Some(5) == Maybe.None<int>();
+
+            Assert.True(equal);
+            Assert.False(different);
+        }
+
+        [Fact]
         public void Falling_back_to_another_maybe()
         {
             Maybe<User> user = FindUser(7).Combine(() => FindUser(42));

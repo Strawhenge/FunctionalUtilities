@@ -100,6 +100,15 @@ User cast = (User)maybe;                           // throws InvalidCastExceptio
 int? asNullable = Maybe.Some(5).ToNullable();
 ```
 
+### Equality
+
+Two `Maybe` values are equal when both are `None`, or both are `Some` with equal values. `==` and `!=` compare the same way.
+
+```csharp
+bool equal = Maybe.Some(5) == Maybe.Some(5);                // true
+bool different = Maybe.Some(5) == Maybe.None<int>();        // false
+```
+
 ### Falling back to another Maybe
 
 `Combine` returns the original when it is `Some`, and otherwise the result of the function.
@@ -158,7 +167,6 @@ ValueMaybe<int> firstBig = new[] { 3, 8, 12 }.FirstOrValueNone(n => n > 5);   //
 How it differs from `Maybe<T>`:
 
 - It is never null. `default(ValueMaybe<T>)`, and an unset field, is `None`.
-- It is compared by value: two `Some` values are equal when their values are equal. `Maybe<T>` is compared by reference.
 - The collection and dictionary lookups have their own names, because C# cannot overload on return type alone: `FirstOrValueNone`, `SingleOrValueNone`, `ElementAtOrValueNone` and `ValueMaybeGetValue`. `WhereSome`, `Flatten` and `ToNullable` keep their names.
 - A lambda that captures a variable still allocates. Where allocations matter, use lambdas that capture nothing, `Reduce(value)` or `HasSome(out value)`.
 
