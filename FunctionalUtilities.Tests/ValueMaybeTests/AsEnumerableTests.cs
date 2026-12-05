@@ -25,8 +25,8 @@ namespace FunctionalUtilities.Tests.ValueMaybeTests
             var result = subject.AsEnumerable();
 
             Assert.NotNull(result);
-            Assert.Single(result);
-            Assert.Same(item, result.Single());
+            var resultItem = Assert.Single(result);
+            Assert.Same(item, resultItem);
         }
     }
 }

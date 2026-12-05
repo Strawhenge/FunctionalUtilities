@@ -57,8 +57,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             var subject = new[] { null, "second" };
 
-            Assert.Throws<ArgumentNullException>(
-                () => subject.FirstOrNone());
+            Assert.Throws<ArgumentNullException>(subject.FirstOrNone);
         }
 
         [Fact]
@@ -66,8 +65,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             var subject = new int?[] { null, 1 };
 
-            Assert.Throws<ArgumentNullException>(
-                () => subject.FirstOrNone());
+            Assert.Throws<ArgumentNullException>(subject.FirstOrNone);
         }
 
         [Fact]
@@ -75,8 +73,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             var subject = new[] { "first", null, "third" };
 
-            Assert.Throws<ArgumentNullException>(
-                () => subject.FirstOrNone(x => x != "first"));
+            Assert.Throws<ArgumentNullException>(() => subject.FirstOrNone(x => x != "first"));
         }
 
         [Fact]
@@ -124,8 +121,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             var subject = new[] { 1 };
 
-            Assert.Throws<ArgumentNullException>(
-                () => subject.FirstOrNone(null));
+            Assert.Throws<ArgumentNullException>(() => subject.FirstOrNone(null));
         }
 
         [Fact]
@@ -133,11 +129,9 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             int[] subject = null;
 
-            Assert.Throws<ArgumentNullException>(
-                () => subject.FirstOrNone());
+            Assert.Throws<ArgumentNullException>(subject.FirstOrNone);
 
-            Assert.Throws<ArgumentNullException>(
-                () => subject.FirstOrNone(_ => true));
+            Assert.Throws<ArgumentNullException>(() => subject.FirstOrNone(_ => true));
         }
     }
 }

@@ -61,7 +61,7 @@ namespace FunctionalUtilities.Tests.ReadmeExamples
             foreach (var input in new[] { "21", "abc", "4" })
             {
                 Parse(input)
-                    .DoLeft(error => log.Add(error))
+                    .DoLeft(log.Add)
                     .DoRight(number => total += number);
             }
 

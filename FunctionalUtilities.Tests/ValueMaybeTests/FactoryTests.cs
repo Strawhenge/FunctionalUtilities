@@ -15,7 +15,7 @@ namespace FunctionalUtilities.Tests.ValueMaybeTests
         [Fact]
         public void None_should_equal_default()
         {
-            Assert.Equal(default(ValueMaybe<string>), ValueMaybe.None<string>());
+            Assert.Equal(default, ValueMaybe.None<string>());
         }
 
         [Fact]
