@@ -14,7 +14,13 @@ namespace FunctionalUtilities
             return Maybe.Some(value);
         }
 
-        public static explicit operator T(Maybe<T> maybe) => maybe.Reduce(
-            () => throw new InvalidCastException("Cannot cast from 'None'."));
+        public static explicit operator T(Maybe<T> maybe)
+        {
+            if (maybe == null)
+                throw new ArgumentNullException(nameof(maybe));
+
+            return maybe.Reduce(
+                () => throw new InvalidCastException("Cannot cast from 'None'."));
+        }
     }
 }

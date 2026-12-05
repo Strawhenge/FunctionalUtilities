@@ -37,5 +37,16 @@ namespace FunctionalUtilities.Tests.MaybeTests
                 _ = (string)maybe;
             });
         }
+
+        [Fact]
+        public void Explicit_conversion_should_throw_when_maybe_is_null()
+        {
+            Maybe<string> maybe = null;
+
+            Assert.Throws<ArgumentNullException>(() =>
+            {
+                _ = (string)maybe;
+            });
+        }
     }
 }
