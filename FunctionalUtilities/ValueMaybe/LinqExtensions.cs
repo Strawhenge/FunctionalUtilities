@@ -12,15 +12,17 @@ namespace FunctionalUtilities
 
             if (index < 0) return ValueMaybe.None<T>();
 
-            if (enumerable is IList<T> list)
-                return index < list.Count
-                    ? SomeElement(list[index], nameof(enumerable))
-                    : ValueMaybe.None<T>();
-
-            if (enumerable is IReadOnlyList<T> readOnlyList)
-                return index < readOnlyList.Count
-                    ? SomeElement(readOnlyList[index], nameof(enumerable))
-                    : ValueMaybe.None<T>();
+            switch (enumerable)
+            {
+                case IList<T> list:
+                    return index < list.Count
+                        ? SomeElement(list[index], nameof(enumerable))
+                        : ValueMaybe.None<T>();
+                case IReadOnlyList<T> readOnlyList:
+                    return index < readOnlyList.Count
+                        ? SomeElement(readOnlyList[index], nameof(enumerable))
+                        : ValueMaybe.None<T>();
+            }
 
             var currentIndex = 0;
 
