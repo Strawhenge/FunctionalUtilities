@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace FunctionalUtilities
 {
@@ -60,6 +61,11 @@ namespace FunctionalUtilities
 
             return _value;
         }
+
+        internal override bool EqualsCore(Either<TLeft, TRight> other) =>
+            other is Left<TLeft, TRight> left && EqualityComparer<TLeft>.Default.Equals(_value, left._value);
+
+        internal override int GetHashCodeCore() => EqualityComparer<TLeft>.Default.GetHashCode(_value);
 
         public override TRight ReduceRight(Func<TLeft, TRight> reducer)
         {

@@ -25,6 +25,7 @@ A small C# library providing `Maybe<T>`, its struct version `ValueMaybe<T>`, and
 
 - `Some`, `None`, `Left` and `Right` are internal, as is the `ValueMaybe<T>` constructor. Callers create values through the `Maybe`, `ValueMaybe` and `Either` factory classes or the implicit conversions.
 - `ValueMaybe<T>` mirrors the `Maybe<T>` API. When adding a method to one, add it to the other.
+- `Maybe`, `ValueMaybe` and `Either` compare by value, through `Equals`, `GetHashCode`, `==` and `!=`. The `==` operators on the classes must handle null without recursing, because the library's own `x == null` checks go through them.
 - `Some`, `Left` and `Right` throw `ArgumentNullException` for a null value.
 - Extension methods on reference types throw `ArgumentNullException` when their `this` argument is null.
 - Every method that takes a function throws `ArgumentNullException` naming that parameter when the function is null, whether or not it would have been called.
@@ -41,5 +42,5 @@ A small C# library providing `Maybe<T>`, its struct version `ValueMaybe<T>`, and
 
 ## Releases
 
-- The `Release` workflow is started manually. It publishes NuGet package version `1.2.x` and rebuilds the `release` branch that Unity projects pull from.
+- The `Release` workflow is started manually. It publishes NuGet package version `1.3.x` and rebuilds the `release` branch that Unity projects pull from.
 - Never start a release or push to `release` unless asked.

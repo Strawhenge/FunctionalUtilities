@@ -133,6 +133,18 @@ namespace FunctionalUtilities.Tests
         }
 
         [Fact]
+        public void Comparing_maybes()
+        {
+            Maybe<int> maybe = Maybe.Some(5);
+
+            bool equal = maybe == Maybe.Some(5);
+            bool different = maybe == Maybe.None<int>();
+
+            Assert.True(equal);
+            Assert.False(different);
+        }
+
+        [Fact]
         public void Falling_back_to_another_maybe()
         {
             Maybe<User> user = FindUser(7).Combine(() => FindUser(42));
@@ -177,7 +189,7 @@ namespace FunctionalUtilities.Tests
                 .Map(name => $"Hello, {name}")
                 .Reduce("Hello, guest");
 
-            bool equal = ValueMaybe.Some(5) == ValueMaybe.Some(5);
+            bool equal = some == ValueMaybe.Some("Ada");
 
             int? nullable = 5;
             ValueMaybe<int> fromNullable = nullable.ToValueMaybe();
@@ -225,6 +237,14 @@ namespace FunctionalUtilities.Tests
 
             Assert.Equal("Result: 42", success);
             Assert.Equal("Error: 'abc' is not a number", failure);
+        }
+
+        [Fact]
+        public void Comparing_eithers()
+        {
+            bool equal = Parse("21") == Either.Right<string, int>(21);
+
+            Assert.True(equal);
         }
 
         [Fact]

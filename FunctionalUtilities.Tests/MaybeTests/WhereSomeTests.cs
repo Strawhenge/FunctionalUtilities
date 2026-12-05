@@ -101,7 +101,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
 
             Assert.False(hasEnumerated);
 
-            result.ToArray();
+            Assert.Single(result);
 
             Assert.True(hasEnumerated);
         }
