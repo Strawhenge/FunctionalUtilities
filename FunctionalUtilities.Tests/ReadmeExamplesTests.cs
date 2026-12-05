@@ -238,6 +238,14 @@ namespace FunctionalUtilities.Tests
         }
 
         [Fact]
+        public void Comparing_eithers()
+        {
+            bool equal = Parse("21") == Parse("21");
+
+            Assert.True(equal);
+        }
+
+        [Fact]
         public void Running_an_action_on_an_either()
         {
             var log = new List<string>();

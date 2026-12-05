@@ -223,6 +223,12 @@ Parse(input)
     .DoRight(number => total += number);
 ```
 
+Two `Either` values are equal when they hold equal values on the same side. `==` and `!=` compare the same way.
+
+```csharp
+bool equal = Parse("21") == Parse("21");                    // true
+```
+
 ## Building
 
 Building needs the .NET 10 SDK and Windows, because the library's post-build step uses `xcopy`.
