@@ -185,6 +185,8 @@ namespace FunctionalUtilities.Tests
             Maybe<string> asMaybe = some.ToMaybe();
             ValueMaybe<string> backAgain = asMaybe.ToValueMaybe();
 
+            ValueMaybe<int> firstBig = new[] { 3, 8, 12 }.FirstOrValueNone(n => n > 5);
+
             AssertValueMaybe.IsSome(some, "Ada");
             AssertValueMaybe.IsNone(none);
             AssertValueMaybe.IsSome(converted, "Ada");
@@ -193,6 +195,7 @@ namespace FunctionalUtilities.Tests
             AssertValueMaybe.IsSome(fromNullable, 5);
             AssertMaybe.IsSome(asMaybe, "Ada");
             AssertValueMaybe.IsSome(backAgain, "Ada");
+            AssertValueMaybe.IsSome(firstBig, 8);
         }
 
         [Fact]

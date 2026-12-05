@@ -151,13 +151,15 @@ ValueMaybe<int> fromNullable = nullable.ToValueMaybe();
 
 Maybe<string> asMaybe = some.ToMaybe();
 ValueMaybe<string> backAgain = asMaybe.ToValueMaybe();
+
+ValueMaybe<int> firstBig = new[] { 3, 8, 12 }.FirstOrValueNone(n => n > 5);   // Some(8)
 ```
 
 How it differs from `Maybe<T>`:
 
 - It is never null. `default(ValueMaybe<T>)`, and an unset field, is `None`.
 - It is compared by value: two `Some` values are equal when their values are equal. `Maybe<T>` is compared by reference.
-- `WhereSome`, `Flatten` and `ToNullable` work on it, but the collection and dictionary lookups (`FirstOrNone`, `SingleOrNone`, `ElementAtOrNone`, `MaybeGetValue`) return `Maybe<T>` only.
+- The collection and dictionary lookups have their own names, because C# cannot overload on return type alone: `FirstOrValueNone`, `SingleOrValueNone`, `ElementAtOrValueNone` and `ValueMaybeGetValue`. `WhereSome`, `Flatten` and `ToNullable` keep their names.
 - A lambda that captures a variable still allocates. Where allocations matter, use lambdas that capture nothing, `Reduce(value)` or `HasSome(out value)`.
 
 ## Either
