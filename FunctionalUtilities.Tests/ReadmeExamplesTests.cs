@@ -167,6 +167,35 @@ namespace FunctionalUtilities.Tests
         }
 
         [Fact]
+        public void Using_a_value_maybe()
+        {
+            ValueMaybe<string> some = ValueMaybe.Some("Ada");
+            ValueMaybe<string> none = default;
+            ValueMaybe<string> converted = "Ada";
+
+            string greeting = some
+                .Map(name => $"Hello, {name}")
+                .Reduce("Hello, guest");
+
+            bool equal = ValueMaybe.Some(5) == ValueMaybe.Some(5);
+
+            int? nullable = 5;
+            ValueMaybe<int> fromNullable = nullable.ToValueMaybe();
+
+            Maybe<string> asMaybe = some.ToMaybe();
+            ValueMaybe<string> backAgain = asMaybe.ToValueMaybe();
+
+            AssertValueMaybe.IsSome(some, "Ada");
+            AssertValueMaybe.IsNone(none);
+            AssertValueMaybe.IsSome(converted, "Ada");
+            Assert.Equal("Hello, Ada", greeting);
+            Assert.True(equal);
+            AssertValueMaybe.IsSome(fromNullable, 5);
+            AssertMaybe.IsSome(asMaybe, "Ada");
+            AssertValueMaybe.IsSome(backAgain, "Ada");
+        }
+
+        [Fact]
         public void Creating_an_either()
         {
             Either<string, int> left = Either.Left<string, int>("failed");
