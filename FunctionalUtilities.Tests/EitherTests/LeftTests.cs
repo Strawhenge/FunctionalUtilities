@@ -8,7 +8,7 @@ namespace FunctionalUtilities.Tests.EitherTests
         [Fact]
         public void ReduceLeft_should_return_value()
         {
-            var expected = "This is the string.";
+            const string expected = "This is the string.";
 
             var subject = Either.Left<string, object>(expected);
 
@@ -73,7 +73,7 @@ namespace FunctionalUtilities.Tests.EitherTests
         [Fact]
         public void MapRight_should_not_invoke_mapping()
         {
-            var expected = "This is the string.";
+            const string expected = "This is the string.";
 
             var subject = Either.Left<string, object>(expected);
 

@@ -11,13 +11,13 @@ namespace FunctionalUtilities.Tests.ReadmeExamples
     {
         class User
         {
-            public string Name { get; set; }
-            public string Email { get; set; }
-            public bool IsActive { get; set; }
-            public bool IsAdmin { get; set; }
+            public string Name { get; init; }
+            public string Email { get; init; }
+            public bool IsActive { get; init; }
+            public bool IsAdmin { get; init; }
         }
 
-        readonly Dictionary<int, User> _users = new Dictionary<int, User>
+        readonly Dictionary<int, User> _users = new()
         {
             [42] = new User { Name = "Ada", Email = null, IsActive = true, IsAdmin = true }
         };

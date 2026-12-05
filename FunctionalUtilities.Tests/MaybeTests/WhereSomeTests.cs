@@ -50,7 +50,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
                 Maybe.None<string>(),
                 Maybe.Some(screwdriver),
                 Maybe.None<string>(),
-                Maybe.Some(saw),
+                Maybe.Some(saw)
             };
 
             var strings = maybeStrings

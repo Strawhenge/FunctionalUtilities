@@ -75,8 +75,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             Maybe<Maybe<int>> nested = null;
 
-            Assert.Throws<ArgumentNullException>(
-                () => nested.Flatten());
+            Assert.Throws<ArgumentNullException>(nested.Flatten);
         }
     }
 }

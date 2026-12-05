@@ -26,8 +26,7 @@ namespace FunctionalUtilities.Tests.EitherTests
         {
             Either<string, string> either = null;
 
-            Assert.Throws<ArgumentNullException>(
-                () => either.Reduce());
+            Assert.Throws<ArgumentNullException>(either.Reduce);
         }
     }
 }

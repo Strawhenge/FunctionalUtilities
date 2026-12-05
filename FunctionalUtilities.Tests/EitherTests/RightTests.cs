@@ -8,7 +8,7 @@ namespace FunctionalUtilities.Tests.EitherTests
         [Fact]
         public void ReduceRight_should_return_value()
         {
-            var expected = "This is the string.";
+            const string expected = "This is the string.";
 
             var subject = Either.Right<object, string>(expected);
 

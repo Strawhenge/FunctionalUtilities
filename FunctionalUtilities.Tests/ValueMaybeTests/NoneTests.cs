@@ -20,7 +20,7 @@ namespace FunctionalUtilities.Tests.ValueMaybeTests
         [Fact]
         public void Reduce_should_return_fallback_result()
         {
-            var expected = "This is the string.";
+            const string expected = "This is the string.";
 
             var subject = ValueMaybe.None<string>();
 

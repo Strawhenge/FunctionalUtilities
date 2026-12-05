@@ -36,8 +36,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             var subject = new[] { 1, 0 };
 
-            Assert.Throws<InvalidOperationException>(
-                () => subject.SingleOrNone());
+            Assert.Throws<InvalidOperationException>(subject.SingleOrNone);
         }
 
         [Fact]
@@ -75,8 +74,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             var subject = new string[] { null };
 
-            Assert.Throws<ArgumentNullException>(
-                () => subject.SingleOrNone());
+            Assert.Throws<ArgumentNullException>(subject.SingleOrNone);
         }
 
         [Fact]
@@ -118,8 +116,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             int[] subject = null;
 
-            Assert.Throws<ArgumentNullException>(
-                () => subject.SingleOrNone());
+            Assert.Throws<ArgumentNullException>(subject.SingleOrNone);
 
             Assert.Throws<ArgumentNullException>(
                 () => subject.SingleOrNone(_ => true));
