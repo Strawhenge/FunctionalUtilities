@@ -65,7 +65,7 @@ namespace FunctionalUtilities.Tests.MaybeTests
         [Fact]
         public void Reduce_should_throw_when_fallback_is_null()
         {
-            AssertThrowsForSomeAndNone(maybe => maybe.Reduce(null));
+            AssertThrowsForSomeAndNone(maybe => maybe.Reduce((Func<string>)null));
         }
 
         static void AssertThrowsForSomeAndNone(Action<Maybe<string>> act)

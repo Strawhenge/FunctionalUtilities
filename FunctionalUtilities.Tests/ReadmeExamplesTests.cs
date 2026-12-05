@@ -78,6 +78,16 @@ namespace FunctionalUtilities.Tests
         }
 
         [Fact]
+        public void Reducing_with_a_fallback_value()
+        {
+            string name = FindUser(42).Map(user => user.Name).Reduce("guest");
+            string guestName = FindUser(7).Map(user => user.Name).Reduce("guest");
+
+            Assert.Equal("Ada", name);
+            Assert.Equal("guest", guestName);
+        }
+
+        [Fact]
         public void Mapping_to_a_value_that_might_be_null()
         {
             Maybe<string> email = FindUser(42)

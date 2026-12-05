@@ -65,6 +65,12 @@ string greeting = FindUser(42)
     .Reduce(() => "Hello, guest");
 ```
 
+`Reduce` also takes a plain fallback value, which saves writing a lambda:
+
+```csharp
+string name = FindUser(42).Map(user => user.Name).Reduce("guest");
+```
+
 The function given to `Map` must not return null; if it does, `Map` throws `ArgumentNullException`. When it might, map to a `Maybe` and flatten:
 
 ```csharp

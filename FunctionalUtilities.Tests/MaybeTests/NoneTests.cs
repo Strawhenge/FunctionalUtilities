@@ -19,6 +19,26 @@ namespace FunctionalUtilities.Tests.MaybeTests
         }
 
         [Fact]
+        public void Reduce_should_return_fallback_value()
+        {
+            var subject = Maybe.None<string>();
+
+            var actual = subject.Reduce("Fallback");
+
+            Assert.Equal("Fallback", actual);
+        }
+
+        [Fact]
+        public void Reduce_should_return_null_when_fallback_value_is_null()
+        {
+            var subject = Maybe.None<string>();
+
+            var actual = subject.Reduce((string)null);
+
+            Assert.Null(actual);
+        }
+
+        [Fact]
         public void Do_should_not_invoke_action()
         {
             bool hasInvoked = false;
