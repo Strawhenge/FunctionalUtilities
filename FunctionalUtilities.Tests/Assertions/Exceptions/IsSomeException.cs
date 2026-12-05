@@ -4,11 +4,8 @@ namespace FunctionalUtilities.Tests
 {
     class IsSomeException : XunitException
     {
-        public IsSomeException(object some) : base("Expected None but was Some")
+        public IsSomeException(object some) : base($"Expected None but was Some({some})")
         {
-            Some = some;
         }
-
-        public object Some { get; }
     }
 }

@@ -4,11 +4,8 @@ namespace FunctionalUtilities.Tests
 {
     class IsLeftException : XunitException
     {
-        public IsLeftException(object left) : base("Expected Right but was Left.")
+        public IsLeftException(object left) : base($"Expected Right but was Left({left}).")
         {
-            Left = left;
         }
-
-        public object Left { get; }
     }
 }
