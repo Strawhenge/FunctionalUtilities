@@ -21,6 +21,8 @@ namespace FunctionalUtilities
         
         public abstract T Reduce(Func<T> fallback);
 
+        public T Reduce(T fallback) => HasSome(out var value) ? value : fallback;
+
         public abstract IEnumerable<T> AsEnumerable();
     }
 }

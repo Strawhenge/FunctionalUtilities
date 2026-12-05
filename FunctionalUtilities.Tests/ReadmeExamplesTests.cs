@@ -78,6 +78,16 @@ namespace FunctionalUtilities.Tests
         }
 
         [Fact]
+        public void Reducing_with_a_fallback_value()
+        {
+            string name = FindUser(42).Map(user => user.Name).Reduce("guest");
+            string guestName = FindUser(7).Map(user => user.Name).Reduce("guest");
+
+            Assert.Equal("Ada", name);
+            Assert.Equal("guest", guestName);
+        }
+
+        [Fact]
         public void Mapping_to_a_value_that_might_be_null()
         {
             Maybe<string> email = FindUser(42)
@@ -154,6 +164,35 @@ namespace FunctionalUtilities.Tests
             Assert.Equal(new[] { 1, 3 }, values.ToArray());
             Assert.Equal(new[] { 3 }, zeroOrOne.ToArray());
             Assert.Throws<InvalidOperationException>(() => numbers.SingleOrNone(n => n > 5));
+        }
+
+        [Fact]
+        public void Using_a_value_maybe()
+        {
+            ValueMaybe<string> some = ValueMaybe.Some("Ada");
+            ValueMaybe<string> none = default;
+            ValueMaybe<string> converted = "Ada";
+
+            string greeting = some
+                .Map(name => $"Hello, {name}")
+                .Reduce("Hello, guest");
+
+            bool equal = ValueMaybe.Some(5) == ValueMaybe.Some(5);
+
+            int? nullable = 5;
+            ValueMaybe<int> fromNullable = nullable.ToValueMaybe();
+
+            Maybe<string> asMaybe = some.ToMaybe();
+            ValueMaybe<string> backAgain = asMaybe.ToValueMaybe();
+
+            AssertValueMaybe.IsSome(some, "Ada");
+            AssertValueMaybe.IsNone(none);
+            AssertValueMaybe.IsSome(converted, "Ada");
+            Assert.Equal("Hello, Ada", greeting);
+            Assert.True(equal);
+            AssertValueMaybe.IsSome(fromNullable, 5);
+            AssertMaybe.IsSome(asMaybe, "Ada");
+            AssertValueMaybe.IsSome(backAgain, "Ada");
         }
 
         [Fact]

@@ -65,6 +65,12 @@ string greeting = FindUser(42)
     .Reduce(() => "Hello, guest");
 ```
 
+`Reduce` also takes a plain fallback value, which saves writing a lambda:
+
+```csharp
+string name = FindUser(42).Map(user => user.Name).Reduce("guest");
+```
+
 The function given to `Map` must not return null; if it does, `Map` throws `ArgumentNullException`. When it might, map to a `Maybe` and flatten:
 
 ```csharp
@@ -124,6 +130,35 @@ IEnumerable<int> zeroOrOne = first.AsEnumerable();         // 3
 `MaybeGetValue` looks up a dictionary key and returns `None` when the key is missing.
 
 If any of these finds an element that is `null`, it throws `ArgumentNullException`. A null there usually means a validation or mapping error upstream, so it is not hidden as `None`.
+
+## ValueMaybe
+
+`ValueMaybe<T>` is a struct version of `Maybe<T>`, for code where heap allocations matter. It has the same methods, created through the `ValueMaybe` factory class.
+
+```csharp
+ValueMaybe<string> some = ValueMaybe.Some("Ada");
+ValueMaybe<string> none = default;                              // the same as ValueMaybe.None<string>()
+ValueMaybe<string> converted = "Ada";                           // implicit conversion
+
+string greeting = some
+    .Map(name => $"Hello, {name}")
+    .Reduce("Hello, guest");
+
+bool equal = ValueMaybe.Some(5) == ValueMaybe.Some(5);          // true
+
+int? nullable = 5;
+ValueMaybe<int> fromNullable = nullable.ToValueMaybe();
+
+Maybe<string> asMaybe = some.ToMaybe();
+ValueMaybe<string> backAgain = asMaybe.ToValueMaybe();
+```
+
+How it differs from `Maybe<T>`:
+
+- It is never null. `default(ValueMaybe<T>)`, and an unset field, is `None`.
+- It is compared by value: two `Some` values are equal when their values are equal. `Maybe<T>` is compared by reference.
+- `WhereSome`, `Flatten` and `ToNullable` work on it, but the collection and dictionary lookups (`FirstOrNone`, `SingleOrNone`, `ElementAtOrNone`, `MaybeGetValue`) return `Maybe<T>` only.
+- A lambda that captures a variable still allocates. Where allocations matter, use lambdas that capture nothing, `Reduce(value)` or `HasSome(out value)`.
 
 ## Either
 
