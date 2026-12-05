@@ -70,11 +70,13 @@ namespace FunctionalUtilities.Tests.MaybeTests
         public void Equals_should_return_false_when_object_is_not_a_maybe_of_same_type()
         {
             var maybe = Maybe.Some(5);
+            object value = 5;
+            object maybeOfLong = Maybe.Some(5L);
 
-            Assert.False(maybe.Equals((object)5));
-            Assert.False(maybe.Equals((object)Maybe.Some(5L)));
+            Assert.False(maybe.Equals(value));
+            Assert.False(maybe.Equals(maybeOfLong));
             Assert.False(maybe.Equals((object)null));
-            Assert.False(maybe.Equals((Maybe<int>)null));
+            Assert.False(maybe.Equals(null));
         }
 
         [Fact]

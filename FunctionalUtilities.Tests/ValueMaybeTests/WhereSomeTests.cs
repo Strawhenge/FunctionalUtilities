@@ -79,7 +79,7 @@ namespace FunctionalUtilities.Tests.ValueMaybeTests
 
             Assert.False(hasEnumerated);
 
-            result.ToArray();
+            Assert.Single(result);
 
             Assert.True(hasEnumerated);
         }

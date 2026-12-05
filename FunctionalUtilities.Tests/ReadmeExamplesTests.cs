@@ -135,8 +135,10 @@ namespace FunctionalUtilities.Tests
         [Fact]
         public void Comparing_maybes()
         {
-            bool equal = Maybe.Some(5) == Maybe.Some(5);
-            bool different = Maybe.Some(5) == Maybe.None<int>();
+            Maybe<int> maybe = Maybe.Some(5);
+
+            bool equal = maybe == Maybe.Some(5);
+            bool different = maybe == Maybe.None<int>();
 
             Assert.True(equal);
             Assert.False(different);
@@ -187,7 +189,7 @@ namespace FunctionalUtilities.Tests
                 .Map(name => $"Hello, {name}")
                 .Reduce("Hello, guest");
 
-            bool equal = ValueMaybe.Some(5) == ValueMaybe.Some(5);
+            bool equal = some == ValueMaybe.Some("Ada");
 
             int? nullable = 5;
             ValueMaybe<int> fromNullable = nullable.ToValueMaybe();
@@ -240,7 +242,7 @@ namespace FunctionalUtilities.Tests
         [Fact]
         public void Comparing_eithers()
         {
-            bool equal = Parse("21") == Parse("21");
+            bool equal = Parse("21") == Either.Right<string, int>(21);
 
             Assert.True(equal);
         }

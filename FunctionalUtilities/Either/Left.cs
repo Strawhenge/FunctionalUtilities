@@ -62,10 +62,10 @@ namespace FunctionalUtilities
             return _value;
         }
 
-        public override bool Equals(object obj) =>
-            obj is Left<TLeft, TRight> other && EqualityComparer<TLeft>.Default.Equals(_value, other._value);
+        internal override bool EqualsCore(Either<TLeft, TRight> other) =>
+            other is Left<TLeft, TRight> left && EqualityComparer<TLeft>.Default.Equals(_value, left._value);
 
-        public override int GetHashCode() => EqualityComparer<TLeft>.Default.GetHashCode(_value);
+        internal override int GetHashCodeCore() => EqualityComparer<TLeft>.Default.GetHashCode(_value);
 
         public override TRight ReduceRight(Func<TLeft, TRight> reducer)
         {

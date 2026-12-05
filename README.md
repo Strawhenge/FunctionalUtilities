@@ -105,8 +105,10 @@ int? asNullable = Maybe.Some(5).ToNullable();
 Two `Maybe` values are equal when both are `None`, or both are `Some` with equal values. `==` and `!=` compare the same way.
 
 ```csharp
-bool equal = Maybe.Some(5) == Maybe.Some(5);                // true
-bool different = Maybe.Some(5) == Maybe.None<int>();        // false
+Maybe<int> maybe = Maybe.Some(5);
+
+bool equal = maybe == Maybe.Some(5);                        // true
+bool different = maybe == Maybe.None<int>();                // false
 ```
 
 ### Falling back to another Maybe
@@ -153,7 +155,7 @@ string greeting = some
     .Map(name => $"Hello, {name}")
     .Reduce("Hello, guest");
 
-bool equal = ValueMaybe.Some(5) == ValueMaybe.Some(5);          // true
+bool equal = some == ValueMaybe.Some("Ada");                    // true
 
 int? nullable = 5;
 ValueMaybe<int> fromNullable = nullable.ToValueMaybe();
@@ -226,7 +228,7 @@ Parse(input)
 Two `Either` values are equal when they hold equal values on the same side. `==` and `!=` compare the same way.
 
 ```csharp
-bool equal = Parse("21") == Parse("21");                    // true
+bool equal = Parse("21") == Either.Right<string, int>(21);  // true
 ```
 
 ## Building

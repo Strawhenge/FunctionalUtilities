@@ -58,11 +58,13 @@ namespace FunctionalUtilities.Tests.EitherTests
         public void Equals_should_return_false_when_object_is_not_an_either_of_same_type()
         {
             var either = Either.Right<string, int>(5);
+            object value = 5;
+            object eitherOfLong = Either.Right<string, long>(5L);
 
-            Assert.False(either.Equals((object)5));
-            Assert.False(either.Equals((object)Either.Right<string, long>(5L)));
+            Assert.False(either.Equals(value));
+            Assert.False(either.Equals(eitherOfLong));
             Assert.False(either.Equals((object)null));
-            Assert.False(either.Equals((Either<string, int>)null));
+            Assert.False(either.Equals(null));
         }
 
         [Fact]
