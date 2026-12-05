@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Xunit;
 
 namespace FunctionalUtilities.Tests.MaybeTests
@@ -122,6 +123,30 @@ namespace FunctionalUtilities.Tests.MaybeTests
 
             Assert.Throws<ArgumentNullException>(
                 () => subject.SingleOrNone(_ => true));
+        }
+
+        [Fact]
+        public void SingleOrNone_should_return_some_when_null_element_does_not_match_predicate()
+        {
+            var subject = new[] { "first", null };
+
+            var result = subject.SingleOrNone(x => x == "first");
+
+            AssertMaybe.IsSome(result, "first");
+        }
+
+        [Fact]
+        public void SingleOrNone_should_not_enumerate_past_second_match()
+        {
+            IEnumerable<int> Sequence()
+            {
+                yield return 1;
+                yield return 1;
+                throw new NotSupportedException("Enumerated past the second match.");
+            }
+
+            Assert.Throws<InvalidOperationException>(
+                () => Sequence().SingleOrNone());
         }
     }
 }

@@ -69,5 +69,11 @@ namespace FunctionalUtilities.Tests.MaybeTests
         {
             AssertMaybe.IsSome(Maybe.NotNullOrWhiteSpace(" text "), " text ");
         }
+
+        [Fact]
+        public void None_should_return_same_instance_each_time()
+        {
+            Assert.Same(Maybe.None<string>(), Maybe.None<string>());
+        }
     }
 }
